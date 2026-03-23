@@ -1,0 +1,1 @@
+const fs=require('fs');const idl=JSON.parse(fs.readFileSync('lib/idl.json','utf8'));const hasHash=idl.accounts[0].type.fields.find(f=>f.name==='lastEventHash');if(!hasHash){idl.accounts[0].type.fields.push({name:'lastEventHash',type:{array:['u8',32]}});fs.writeFileSync('lib/idl.json',JSON.stringify(idl,null,2));console.log('Restaurado');}else{console.log('Ya existe');}

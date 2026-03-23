@@ -1,0 +1,1 @@
+const fs=require('fs');let s=fs.readFileSync('lib/idl.json','utf8');s=s.replace(/pubkey/g,'publicKey');const o=JSON.parse(s);delete o.address;fs.writeFileSync('lib/idl.json',JSON.stringify(o,null,2));console.log('OK');

@@ -1,0 +1,396 @@
+{
+  "version": "0.1.0",
+  "name": "medical_black_box",
+  "instructions": [
+    {
+      "name": "initializeRecord",
+      "accounts": [
+        {
+          "name": "medicalRecord",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "aseguradora",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "patient",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "doctor",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "maxInsulinDose",
+          "type": "u16"
+        },
+        {
+          "name": "glucoseMin",
+          "type": "u16"
+        },
+        {
+          "name": "glucoseMax",
+          "type": "u16"
+        },
+        {
+          "name": "imdDevicePubkey",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "logVitals",
+      "accounts": [
+        {
+          "name": "medicalRecord",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "patient",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "imdDevice",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": [
+        {
+          "name": "glucoseLevel",
+          "type": "u16"
+        },
+        {
+          "name": "insulinDose",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "emergencyPause",
+      "accounts": [
+        {
+          "name": "medicalRecord",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "doctor",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "generateAuditProof",
+      "accounts": [
+        {
+          "name": "medicalRecord",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "auditor",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": [
+        {
+          "name": "fromLogIndex",
+          "type": "u64"
+        },
+        {
+          "name": "toLogIndex",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "MedicalRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "patient",
+            "type": "publicKey"
+          },
+          {
+            "name": "doctor",
+            "type": "publicKey"
+          },
+          {
+            "name": "imdDevice",
+            "type": "publicKey"
+          },
+          {
+            "name": "maxInsulinDose",
+            "type": "u16"
+          },
+          {
+            "name": "glucoseMin",
+            "type": "u16"
+          },
+          {
+            "name": "glucoseMax",
+            "type": "u16"
+          },
+          {
+            "name": "lastGlucose",
+            "type": "u16"
+          },
+          {
+            "name": "lastInsulin",
+            "type": "u16"
+          },
+          {
+            "name": "lastTimestamp",
+            "type": "i64"
+          },
+          {
+            "name": "totalLogs",
+            "type": "u64"
+          },
+          {
+            "name": "isActive",
+            "type": "bool"
+          },
+          {
+            "name": "schemaVersion",
+            "type": "u8"
+          },
+          {
+            "name": "lastEventHash",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "RecordInitialized",
+      "fields": [
+        {
+          "name": "patient",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "doctor",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "imdDevice",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "maxInsulinDose",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "glucoseMin",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "glucoseMax",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "VitalsLogged",
+      "fields": [
+        {
+          "name": "patient",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "imdDevice",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "glucose",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "insulin",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "logIndex",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "previousHash",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "eventHash",
+          "type": "string",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "DevicePausedEvent",
+      "fields": [
+        {
+          "name": "patient",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "doctor",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "AuditProofGenerated",
+      "fields": [
+        {
+          "name": "patient",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "auditor",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "totalLogs",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "fromLogIndex",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "toLogIndex",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "lastEventHash",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "isComplete",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "auditTimestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "GlucoseOutOfRange",
+      "msg": "[CLN-001] Glucosa fuera del rango clínico del paciente."
+    },
+    {
+      "code": 6001,
+      "name": "ExceedsPatientMaxDose",
+      "msg": "[CLN-002] Dosis excede el máximo prescrito para este paciente."
+    },
+    {
+      "code": 6002,
+      "name": "HypoglycemiaContraindication",
+      "msg": "[CLN-003] Contraindicación: no administrar insulina con glucosa < 70 mg/dL."
+    },
+    {
+      "code": 6003,
+      "name": "RateLimitExceeded",
+      "msg": "[SEC-001] Rate Limit: deben pasar 5 minutos entre registros de dosis."
+    },
+    {
+      "code": 6004,
+      "name": "DevicePaused",
+      "msg": "[SEC-002] Dispositivo pausado por emergencia."
+    },
+    {
+      "code": 6005,
+      "name": "UnauthorizedDoctor",
+      "msg": "[SEC-003] Firma médica no autorizada para este expediente."
+    },
+    {
+      "code": 6006,
+      "name": "BiometricAnomaly",
+      "msg": "[SEC-004] Anomalía biométrica: delta de glucosa fisiológicamente imposible."
+    },
+    {
+      "code": 6007,
+      "name": "InvalidDoseRange",
+      "msg": "[CFG-001] Dosis máxima inválida: debe estar entre 1 y 100 unidades."
+    },
+    {
+      "code": 6008,
+      "name": "InvalidGlucoseRange",
+      "msg": "[CFG-002] Rango de glucosa inválido: min >= 20, max <= 600, min < max."
+    },
+    {
+      "code": 6009,
+      "name": "InvalidAuditRange",
+      "msg": "[CFG-003] Rango de auditoría inválido: from <= to <= total_logs."
+    },
+    {
+      "code": 6010,
+      "name": "InvalidGlucose",
+      "msg": "[LEG-001] Nivel de glucosa no puede ser cero."
+    }
+  ]
+}
