@@ -37,13 +37,13 @@ En 2017 y 2019, la FDA ordenó retirar más de 1 millón de dispositivos cardía
 
 ```mermaid
 graph TD
-    A[IMD — Bomba de Insulina] -->|Comando de dosis firmado por Secure Element| B{SHIELD — Smart Contract Solana}
-    B -->|✅ Autorizado| C[Dosis administrada al paciente]
-    B -->|🔴 Bloqueado| D[Ataque rechazado — evento registrado]
-    C --> E[(BLACKBOX — Historial forense on-chain SHA-256)]
+    A[IMD — Bomba de Insulina] -->|Comando de dosis firmado<br>por Secure Element| B{SHIELD — Smart<br>Contract Solana}
+    B -->|✅ Autorizado| C[Dosis administrada<br>al paciente]
+    B -->|🔴 Bloqueado| D[Ataque rechazado<br>— evento registrado]
+    C --> E[(BLACKBOX — Historial<br>forense on-chain SHA-256)]
     D --> E
-    E --> F[AUDIT — Prueba de integridad]
-    F -->|Hash verificable sin exponer PHI| G[Aseguradora / Regulador / Juez]
+    E --> F[AUDIT — Prueba<br>de integridad]
+    F -->|Hash verificable<br>sin exponer PHI| G[Aseguradora /<br>Regulador / Juez]
 
     style B fill:#1e293b,stroke:#00BCD4,stroke-width:2px,color:#fff
     style D fill:#7f1d1d,stroke:#ef4444,color:#fff
