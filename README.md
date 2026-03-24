@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./logo_blackboxm1.png" alt="BlackBox M1 Logo" width="220"/>
+  <img src="./logo_blackboxm1.png" alt="BlackBox M1 Logo" width="100%"/>
 
   # BlackBox M1
   ### Infraestructura de Auditoría Forense para Dispositivos Médicos Implantables
